@@ -392,6 +392,20 @@
       .guest-zone { border-top: 1px dashed var(--line); margin-top: 20px; padding-top: 16px; text-align: center; }
       .guest-zone p { color: var(--ink-soft); font-size: .92rem; line-height: 1.5; margin: 0 0 10px; }
 
+      /* ---------- Verifica email ---------- */
+      #verifyPanel { max-width: 680px; margin: 26px auto 0; padding: 22px; border: 2px solid var(--brass); animation: fadeUp .45s ease both; }
+      #verifyPanel h2 { font-family: "Lora", Georgia, serif; margin: 0 0 4px; font-size: 1.45rem; font-weight: 700; }
+      #verifyPanel .sub { color: var(--ink-soft); margin: 0 0 10px; font-size: .97rem; line-height: 1.55; }
+      #verifyPanel .sub strong { color: var(--ink); }
+      .verify-email { font-weight: 800; word-break: break-word; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+      .verify-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+      .verify-actions .btn, .verify-actions .auth-submit { margin-top: 0; }
+      .online-verify-box { border: 2px solid var(--brass); background: var(--brass-soft); border-radius: 12px; padding: 13px 14px; margin: 10px 0 4px; }
+      .online-verify-box p { margin: 0 0 8px; font-size: .94rem; line-height: 1.5; color: var(--ink); }
+      .online-verify-box .btn-row .btn { background: var(--panel); }
+      .pf-verify-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+      .pf-verify-actions .btn { flex: 1 1 auto; }
+
       .account-bar {
         max-width: 680px; margin: 26px auto 0;
         display: none; align-items: center; gap: 12px;
@@ -496,7 +510,7 @@
       <!-- ACCESSO -->
       <section id="authPanel" class="panel" aria-label="Accesso">
         <h2>Accedi per giocare</h2>
-        <p class="sub">Con un account giochi online in stanze da 3 a 6 giocatori, con mosse in diretta, e il tuo profilo resta salvato. È lo stesso account di SCACCHIO: se ti sei già registrato lì, usa le stesse email e password.</p>
+        <p class="sub">Con un account giochi online in stanze da 3 a 6 giocatori, con mosse in diretta, e il tuo profilo resta salvato. È lo stesso account di SCACCHIO: se ti sei già registrato lì, usa le stesse email e password. Per l'online la verifica dell'email è obbligatoria: alla registrazione ti inviamo un'email di verifica.</p>
         <div class="auth-tabs" role="tablist" aria-label="Crea account o accedi">
           <button type="button" id="tabRegister" role="tab" aria-selected="true">Crea account</button>
           <button type="button" id="tabLogin" role="tab" aria-selected="false">Accedi</button>
@@ -550,6 +564,21 @@
         <button type="button" class="btn" id="btnProfile">Profilo</button>
         <button type="button" class="btn" id="btnAuthAction">Esci</button>
       </div>
+
+      <!-- VERIFICA EMAIL -->
+      <section id="verifyPanel" class="panel" style="display:none" aria-label="Verifica email necessaria per l'online">
+        <h2>Verifica la tua email per giocare online</h2>
+        <p class="sub">Per giocare online la verifica dell'email è <strong>obbligatoria</strong>. Ti abbiamo inviato un'email di verifica: aprila e tocca il link al suo interno, poi torna qui e premi «Ho già verificato, ricontrolla». Se non la trovi, controlla anche la cartella spam o posta indesiderata.</p>
+        <p class="sub">Questo vale anche se hai creato l'account prima di oggi e non hai mai verificato l'email: non sei bloccato senza spiegazione, puoi farti reinviare l'email da qui sotto.</p>
+        <div class="verify-email" id="verifyEmailText">La tua email</div>
+        <p class="sub">Nel frattempo puoi giocare tranquillamente <strong>in locale</strong>, sullo stesso dispositivo, contro amici o Bot: solo le stanze online restano bloccate finché l'email non è verificata.</p>
+        <p class="auth-msg" id="verifyMsg" aria-live="polite"></p>
+        <div class="verify-actions">
+          <button type="button" class="auth-submit" id="btnResendVerify">Reinvia email di verifica</button>
+          <button type="button" class="btn" id="btnRecheckVerify">Ho già verificato, ricontrolla</button>
+          <button type="button" class="btn" id="btnVerifyLocal">Continua a giocare in locale</button>
+        </div>
+      </section>
 
       <!-- SETUP -->
       <section id="setup" class="panel" style="display:none" aria-label="Impostazione della partita">
@@ -611,6 +640,14 @@
           <div class="field-label">Partita online — stanze da 3 a 6 giocatori</div>
           <p class="sub">Crea una stanza con la formazione impostata qui sopra: gli eserciti segnati come «Umano» diventano posti per i tuoi amici, che entrano con il codice. I Bot restano e li muove chi crea la stanza. Le mosse arrivano in diretta su ogni dispositivo.</p>
           <p class="online-status" id="fbStatus">Connessione online: da verificare…</p>
+          <div class="online-verify-box" id="onlineVerifyBox" style="display:none">
+            <p><strong>Email non verificata: l'online è bloccato.</strong> Per creare o raggiungere una stanza devi prima verificare la tua email. Apri l'email di verifica che ti abbiamo inviato e tocca il suo link, oppure fattene inviare una nuova.</p>
+            <p class="auth-msg" id="onlineVerifyMsg" aria-live="polite"></p>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btnOnlineResendVerify">Reinvia email di verifica</button>
+              <button type="button" class="btn" id="btnOnlineRecheckVerify">Ho già verificato, ricontrolla</button>
+            </div>
+          </div>
           <button type="button" class="start-btn" id="btnCreateRoom" style="margin-top:6px">Crea stanza online</button>
           <div class="online-join-row">
             <input class="online-code-input" id="onlineCodeIn" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODICE" aria-label="Codice stanza" />
@@ -770,7 +807,7 @@
               <h4>Bot e personalizzazione</h4>
               <p>Nella schermata iniziale puoi impostare uno o più eserciti come «Bot»: giocano da soli, al livello che scegli. <strong>Facile</strong> muove in modo spensierato e sbaglia spesso; <strong>Normale</strong> punta alle catture e non lascia i pezzi in presa senza difesa; <strong>Difficile</strong> valuta ogni mossa come l'istruttore — catture, scacchi, sicurezza del Re e caselle di arrivo; <strong>Maestro</strong> guarda anche un passo avanti e sconta la miglior cattura che un avversario potrebbe rispondergli. I Bot si muovono con calma e ogni loro mossa resta evidenziata sulla scacchiera e riassunta nella striscia «Ultima mossa», così puoi seguirla senza perderla. Dal pannello «Personalizza» puoi cambiare in qualsiasi momento tema della scacchiera, stile dei pezzi, velocità e livello dei Bot; nome e colore di ogni giocatore si scelgono prima di iniziare.</p>
               <h4>Account e partite online</h4>
-              <p>Con un <strong>account gratuito</strong> (lo stesso di SCACCHIO: stessa email e stessa password) puoi giocare <strong>online da 3 a 6 giocatori</strong>, ognuno dal suo dispositivo. Chi crea la stanza imposta la formazione — quanti giocatori e quali eserciti sono Bot — e riceve un <strong>codice di 6 caratteri</strong> da mandare agli amici: ognuno inserisce il codice, prende un posto libero e la partita parte appena la stanza è al completo. Le mosse arrivano <strong>in diretta</strong> su tutti i dispositivi; i Bot li muove il dispositivo di chi ha creato la stanza. Ogni giocatore può muovere solo il proprio esercito e solo al proprio turno; l'annullamento mosse è disattivato online. Da <strong>ospite</strong> giochi solo sullo stesso dispositivo. Nel <strong>profilo</strong> trovi username, email e le tue statistiche online, e puoi cambiare username, rileggere l'informativa o eliminare account e dati.</p>
+              <p>Con un <strong>account gratuito</strong> (lo stesso di SCACCHIO: stessa email e stessa password) puoi giocare <strong>online da 3 a 6 giocatori</strong>, ognuno dal suo dispositivo. Per l'online la <strong>verifica dell'email è obbligatoria</strong>: alla registrazione ricevi un'email di verifica, e finché non la confermi le stanze online restano bloccate (in locale giochi lo stesso). Nel profilo vedi se la tua email è verificata e puoi farti reinviare l'email o ricontrollare la verifica. Chi crea la stanza imposta la formazione — quanti giocatori e quali eserciti sono Bot — e riceve un <strong>codice di 6 caratteri</strong> da mandare agli amici: ognuno inserisce il codice, prende un posto libero e la partita parte appena la stanza è al completo. Le mosse arrivano <strong>in diretta</strong> su tutti i dispositivi; i Bot li muove il dispositivo di chi ha creato la stanza. Ogni giocatore può muovere solo il proprio esercito e solo al proprio turno; l'annullamento mosse è disattivato online. Da <strong>ospite</strong> giochi solo sullo stesso dispositivo. Nel <strong>profilo</strong> trovi username, email e le tue statistiche online, e puoi cambiare username, rileggere l'informativa o eliminare account e dati.</p>
               <h4>Salvare e riprendere una partita</h4>
               <p>Con «Salva partita» nel pannello «Azioni» scarichi un file con la partita in corso: scacchiera, punteggi, cronaca e statistiche. Quando vuoi riprendere, usa «Carica partita» (o «Carica una partita salvata» nella schermata iniziale) e scegli quel file: la partita riparte esattamente da dove l'avevate lasciata. Caricando una partita, l'annullamento delle mosse fatte prima del salvataggio non è più disponibile.</p>
             </div>
@@ -792,7 +829,7 @@
           <p><strong>Titolare del trattamento:</strong> Giuseppe Maria Volpe, creatore di Scacchi Multigiocatore. Per qualsiasi richiesta sui tuoi dati puoi scrivere dall'email con cui ti sei registrato.</p>
           <h3>1. Quali dati tratto</h3>
           <ul>
-            <li><b>Dati dell'account:</b> indirizzo email, password (gestita e cifrata da Firebase Authentication, mai visibile al titolare) e username scelto da te.</li>
+            <li><b>Dati dell'account:</b> indirizzo email, password (gestita e cifrata da Firebase Authentication, mai visibile al titolare), username scelto da te e stato di verifica dell'email (Firebase invia l'email di verifica alla registrazione; la verifica è obbligatoria per giocare online).</li>
             <li><b>Dati di gioco online:</b> le stanze che crei o raggiungi, il tuo posto nella stanza, le mosse e l'andamento delle partite online, le statistiche delle partite online (partite giocate e vinte).</li>
             <li><b>Scelta novità:</b> se hai spuntato la casella facoltativa per ricevere novità.</li>
             <li><b>Dati sul dispositivo:</b> nome giocatore e preferenze di gioco restano sul tuo dispositivo e non vengono inviati, salvo lo username dell'account.</li>
@@ -828,6 +865,12 @@
         <div class="veil-body">
           <div class="profile-row"><span class="pr-label">Giocatore</span><span class="pr-value" id="pfName">—</span></div>
           <div class="profile-row"><span class="pr-label">Email</span><span class="pr-value" id="pfEmail">—</span></div>
+          <div class="profile-row"><span class="pr-label">Verifica email</span><span class="pr-value" id="pfVerified">—</span></div>
+          <div id="pfVerifyActions" class="pf-verify-actions" style="display:none">
+            <button type="button" class="btn" id="btnPfResendVerify">Reinvia email di verifica</button>
+            <button type="button" class="btn" id="btnPfRecheckVerify">Ho già verificato, ricontrolla</button>
+          </div>
+          <p class="auth-msg" id="pfVerifyMsg" aria-live="polite"></p>
           <div class="profile-row"><span class="pr-label">Partite online</span><span class="pr-value" id="pfGames">—</span></div>
           <div class="profile-row"><span class="pr-label">Vittorie online</span><span class="pr-value" id="pfWins">—</span></div>
           <div id="pfEditZone">
@@ -2190,6 +2233,7 @@
         var n = document.getElementById("fbStatus");
         if (!n) return;
         if (!isAccount()) n.textContent = "Connessione online: serve un account (da ospite giochi solo su questo dispositivo).";
+        else if (isAccount() && typeof isEmailVerified === "function" && !isEmailVerified()) n.textContent = "Connessione online: bloccata finché non verifichi la tua email.";
         else if (fb.ready) n.textContent = "Connessione online: attiva.";
         else if (fb.failed) n.textContent = "Connessione online: non disponibile al momento.";
         else n.textContent = "Connessione online: in corso…";
@@ -2244,6 +2288,88 @@
       function saveAuthSession() {
         if (authSession) store.set("scacchi-mp.session", authSession);
         else store.del("scacchi-mp.session");
+      }
+      function getAuthUser() {
+        try { if (window.firebase && firebase.auth) return firebase.auth().currentUser; } catch (e) {}
+        return null;
+      }
+      function syncEmailVerifiedFromUser(user) {
+        if (!user || typeof user.emailVerified !== "boolean") return;
+        if (accountCache.emailVerified !== user.emailVerified) {
+          accountCache.emailVerified = user.emailVerified;
+          store.set("scacchi-mp.account", accountCache);
+        }
+      }
+      function isEmailVerified() {
+        if (!isAccount()) return false;
+        var u = getAuthUser();
+        if (u && typeof u.emailVerified === "boolean") { syncEmailVerifiedFromUser(u); return u.emailVerified; }
+        return !!accountCache.emailVerified;
+      }
+      function showVerifyPanel(scroll) {
+        var p = document.getElementById("verifyPanel");
+        if (!p) return;
+        if (!isAccount() || isEmailVerified()) { p.style.display = "none"; return; }
+        var et = document.getElementById("verifyEmailText");
+        if (et) et.textContent = accountCache.email || (getAuthUser() && getAuthUser().email) || "La tua email";
+        p.style.display = "";
+        if (scroll) p.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      function hideVerifyPanel() {
+        var p = document.getElementById("verifyPanel");
+        if (p) p.style.display = "none";
+      }
+      function refreshVerifyUI() {
+        var unverified = isAccount() && !isEmailVerified();
+        var box = document.getElementById("onlineVerifyBox");
+        if (box) box.style.display = unverified ? "" : "none";
+        var bc = document.getElementById("btnCreateRoom");
+        var bj = document.getElementById("btnJoinRoom");
+        var ci = document.getElementById("onlineCodeIn");
+        if (bc) bc.disabled = unverified;
+        if (bj) bj.disabled = unverified;
+        if (ci) ci.disabled = unverified;
+        var pf = document.getElementById("pfVerified");
+        if (pf) pf.textContent = !isAccount() ? "— (nessun account)" : (unverified ? "Non verificata — online bloccato finché non la verifichi" : "Verificata ✓ — online sbloccato");
+        var pfa = document.getElementById("pfVerifyActions");
+        if (pfa) pfa.style.display = unverified ? "" : "none";
+        if (!unverified) hideVerifyPanel();
+        renderFbStatus();
+      }
+      function resendVerification(msgId, btn) {
+        var u = getAuthUser();
+        if (!u) { authMsg(msgId, "Nessun accesso attivo trovato: esci, accedi di nuovo e riprova."); return; }
+        if (u.emailVerified) { authMsg(msgId, "La tua email risulta già verificata: premi «Ho già verificato, ricontrolla».", true); return; }
+        if (!u.sendEmailVerification) { authMsg(msgId, "Invio non disponibile al momento: riprova tra poco."); return; }
+        if (btn) btn.disabled = true;
+        u.sendEmailVerification().then(function () {
+          if (btn) btn.disabled = false;
+          authMsg(msgId, "Email di verifica inviata a " + (u.email || accountCache.email || "la tua email") + ": aprila e tocca il link, poi premi «Ho già verificato, ricontrolla». Controlla anche lo spam.", true);
+        }).catch(function (err) {
+          if (btn) btn.disabled = false;
+          if (err && err.code === "auth/too-many-requests") authMsg(msgId, "Hai già chiesto diversi invii: aspetta qualche minuto e riprova.");
+          else authMsg(msgId, authErrorText(err));
+        });
+      }
+      function recheckVerification(msgId, btn) {
+        var u = getAuthUser();
+        if (!u) { authMsg(msgId, "Nessun accesso attivo trovato: esci, accedi di nuovo e riprova."); return; }
+        if (btn) btn.disabled = true;
+        var done = function () {
+          if (btn) btn.disabled = false;
+          syncEmailVerifiedFromUser(u);
+          if (u.emailVerified) {
+            refreshVerifyUI();
+            renderAccountBar();
+            authMsg(msgId, "Email verificata! Ora puoi giocare online.", true);
+            authMsg("verifyMsg", "Email verificata! Ora puoi giocare online.", true);
+            toast("Email verificata! Ora puoi giocare online.");
+          } else {
+            authMsg(msgId, "Non risulta ancora verificata: apri l'email di verifica e tocca il suo link, poi ricontrolla. Se non l'hai ricevuta, usa «Reinvia email di verifica».");
+          }
+        };
+        if (u.reload) u.reload().then(done).catch(done);
+        else done();
       }
       function authMsg(id, msg, ok) {
         var n = document.getElementById(id);
@@ -2313,6 +2439,7 @@
         document.getElementById("setup").style.display = "none";
         document.getElementById("game").classList.remove("on");
         document.getElementById("accountBar").classList.remove("on");
+        hideVerifyPanel();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function enterApp() {
@@ -2320,7 +2447,9 @@
         document.getElementById("setup").style.display = "";
         renderAccountBar();
         renderFbStatus();
-        if (isAccount()) fbInit(function () {});
+        refreshVerifyUI();
+        if (isAccount() && !isEmailVerified()) showVerifyPanel(false);
+        if (isAccount()) fbInit(function () { refreshVerifyUI(); });
       }
       function renderAccountBar() {
         var bar = document.getElementById("accountBar");
@@ -2329,7 +2458,7 @@
         document.getElementById("abAvatar").textContent = isAccount() ? (playerName().charAt(0).toUpperCase() || "?") : "O";
         document.getElementById("abName").textContent = isAccount() ? playerFull() : "Ospite";
         document.getElementById("abSub").textContent = isAccount()
-          ? (accountCache.email || "Account attivo") + " · partite online sbloccate"
+          ? (accountCache.email || "Account attivo") + (isEmailVerified() ? " · email verificata · partite online sbloccate" : " · email non verificata · online bloccato finché non la verifichi")
           : "Solo partite su questo dispositivo · l'online richiede un account";
         document.getElementById("btnAuthAction").textContent = isAccount() ? "Esci" : "Crea account";
       }
@@ -2345,7 +2474,8 @@
         accountCache = {
           email: user && user.email ? user.email : (accountCache.email || ""),
           username: username || accountCache.username || "",
-          newsletter: typeof newsletter === "boolean" ? newsletter : !!accountCache.newsletter
+          newsletter: typeof newsletter === "boolean" ? newsletter : !!accountCache.newsletter,
+          emailVerified: user && typeof user.emailVerified === "boolean" ? user.emailVerified : !!accountCache.emailVerified
         };
         store.set("scacchi-mp.account", accountCache);
         authSession = { mode: "account" };
@@ -2389,6 +2519,7 @@
         firebase.auth().createUserWithEmailAndPassword(email, pass).then(function (cred) {
           var user = cred.user;
           var jobs = [];
+          if (user && user.sendEmailVerification) jobs.push(user.sendEmailVerification().catch(function () {}));
           if (user && user.updateProfile) jobs.push(user.updateProfile({ displayName: username }).catch(function () {}));
           var db = profileDb();
           if (user && db) {
@@ -2448,6 +2579,22 @@
         toast("Sei ospite: giochi sullo stesso dispositivo. Per l'online crea un account.");
       });
 
+      document.getElementById("btnResendVerify").addEventListener("click", function () { resendVerification("verifyMsg", this); });
+      document.getElementById("btnRecheckVerify").addEventListener("click", function () { recheckVerification("verifyMsg", this); });
+      document.getElementById("btnVerifyLocal").addEventListener("click", function () {
+        hideVerifyPanel();
+        var s = document.getElementById("setup");
+        if (s) s.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      document.getElementById("btnOnlineResendVerify").addEventListener("click", function () { showVerifyPanel(false); resendVerification("onlineVerifyMsg", this); });
+      document.getElementById("btnOnlineRecheckVerify").addEventListener("click", function () { recheckVerification("onlineVerifyMsg", this); });
+      document.getElementById("btnPfResendVerify").addEventListener("click", function () { resendVerification("pfVerifyMsg", this); });
+      document.getElementById("btnPfRecheckVerify").addEventListener("click", function () {
+        var selfBtn = this;
+        recheckVerification("pfVerifyMsg", selfBtn);
+        setTimeout(function () { refreshVerifyUI(); var pf = document.getElementById("pfVerified"); if (pf && isAccount()) pf.textContent = isEmailVerified() ? "Verificata ✓ — online sbloccato" : "Non verificata — online bloccato finché non la verifichi"; }, 900);
+      });
+
       function doLogout() {
         if (online.active) onlineLeave();
         authSession = null;
@@ -2481,8 +2628,11 @@
         });
       }
       function openProfile() {
+        if (isAccount()) { var cu = getAuthUser(); if (cu) syncEmailVerifiedFromUser(cu); }
+        refreshVerifyUI();
         document.getElementById("pfName").textContent = isAccount() ? playerFull() : "Ospite (su questo dispositivo)";
         document.getElementById("pfEmail").textContent = isAccount() ? (accountCache.email || "—") : "Nessun account";
+        authMsg("pfVerifyMsg", "");
         document.getElementById("pfEditZone").style.display = isAccount() ? "" : "none";
         document.getElementById("btnProfileLogout").textContent = isAccount() ? "Esci dall'account" : "Torna all'accesso";
         document.getElementById("pfUsername").value = player.name || "";
@@ -2742,6 +2892,13 @@
           toast("Per l'online serve un account.");
           return;
         }
+        if (!isEmailVerified()) {
+          refreshVerifyUI();
+          showVerifyPanel(true);
+          onlineMsg("Online bloccato: devi prima verificare la tua email. Usa «Reinvia email di verifica» o «Ho già verificato, ricontrolla» qui sopra.");
+          toast("Verifica la tua email per giocare online.");
+          return;
+        }
         var configs = collectConfigs();
         var humans = configs.filter(function (c) { return !c.isBot; }).length;
         if (humans < 2) {
@@ -2793,6 +2950,13 @@
         if (!isAccount()) {
           onlineMsg("Per giocare online serve un account: crea un account o accedi. Da ospite puoi giocare solo sullo stesso dispositivo.");
           toast("Per l'online serve un account.");
+          return;
+        }
+        if (!isEmailVerified()) {
+          refreshVerifyUI();
+          showVerifyPanel(true);
+          onlineMsg("Online bloccato: devi prima verificare la tua email. Usa «Reinvia email di verifica» o «Ho già verificato, ricontrolla» qui sopra.");
+          toast("Verifica la tua email per giocare online.");
           return;
         }
         var inp = document.getElementById("onlineCodeIn");
@@ -2883,6 +3047,8 @@
                 if (unsub) unsub();
                 if (u && !u.isAnonymous) {
                   fb.uid = u.uid; fb.ready = true;
+                  if (u.email) accountCache.email = u.email;
+                  syncEmailVerifiedFromUser(u);
                   var uname = u.displayName || (accountCache.email === u.email ? accountCache.username : "") || "";
                   if (uname) applyUsername(uname);
                   enterApp();
