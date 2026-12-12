@@ -499,7 +499,7 @@
       <!-- ACCESSO -->
       <section id="authPanel" class="panel" aria-label="Accesso">
         <h2>Accedi per giocare</h2>
-        <p class="sub">Con un account giochi online in stanze da 3 a 6 giocatori, con mosse in diretta, e il tuo profilo resta salvato. È lo stesso account di SCACCHIO: se ti sei già registrato lì, usa le stesse email e password. Basta creare l'account con email e password: puoi giocare online subito, e l'accesso resta salvato su questo dispositivo, così non devi rientrare a ogni visita. Se accedi o ti registri con <strong>peppevolpe@outlook.com</strong> vieni riconosciuto automaticamente come <strong>amministratore</strong>; con qualsiasi altra email sei un giocatore normale.</p>
+        <p class="sub">Con un account giochi online in stanze da 3 a 6 giocatori, con mosse in diretta, e il tuo profilo resta salvato. È lo stesso account di SCACCHIO: se ti sei già registrato lì, usa le stesse email e password. Basta creare l'account con email e password: puoi giocare online subito, e l'accesso resta salvato su questo dispositivo, così non devi rientrare a ogni visita.</p>
         <div class="auth-tabs" role="tablist" aria-label="Crea account o accedi">
           <button type="button" id="tabRegister" role="tab" aria-selected="true">Crea account</button>
           <button type="button" id="tabLogin" role="tab" aria-selected="false">Accedi</button>
@@ -510,7 +510,6 @@
           <input type="text" id="regUsername" maxlength="16" autocomplete="username" placeholder="Es. Peppe" />
           <label for="regEmail">Email</label>
           <input type="email" id="regEmail" autocomplete="email" placeholder="nome@esempio.it" />
-          <p class="admin-hint" id="regAdminHint" role="status">Questa è l'email dell'amministratore: completando la registrazione verrai riconosciuto come amministratore.</p>
           <label for="regPassword">Password (almeno 6 caratteri)</label>
           <input type="password" id="regPassword" autocomplete="new-password" placeholder="La tua password" />
           <div class="auth-check is-locked" id="regPrivacyLabel">
@@ -529,7 +528,6 @@
         <form class="auth-form" id="formLogin" style="display:none" novalidate>
           <label for="loginEmail">Email</label>
           <input type="email" id="loginEmail" autocomplete="email" placeholder="nome@esempio.it" />
-          <p class="admin-hint" id="loginAdminHint" role="status">Questa è l'email dell'amministratore: con questo accesso verrai riconosciuto come amministratore.</p>
           <label for="loginPassword">Password</label>
           <input type="password" id="loginPassword" autocomplete="current-password" placeholder="La tua password" />
           <p class="auth-msg" id="loginMsg" aria-live="polite"></p>
@@ -775,7 +773,7 @@
               <h4>Bot e personalizzazione</h4>
               <p>Nella schermata iniziale puoi impostare uno o più eserciti come «Bot»: giocano da soli, al livello che scegli. <strong>Facile</strong> muove in modo spensierato e sbaglia spesso; <strong>Normale</strong> punta alle catture e non lascia i pezzi in presa senza difesa; <strong>Difficile</strong> valuta ogni mossa come l'istruttore — catture, scacchi, sicurezza del Re e caselle di arrivo; <strong>Maestro</strong> guarda anche un passo avanti e sconta la miglior cattura che un avversario potrebbe rispondergli. I Bot si muovono con calma e ogni loro mossa resta evidenziata sulla scacchiera e riassunta nella striscia «Ultima mossa», così puoi seguirla senza perderla. Dal pannello «Personalizza» puoi cambiare in qualsiasi momento tema della scacchiera, stile dei pezzi, velocità e livello dei Bot; nome e colore di ogni giocatore si scelgono prima di iniziare.</p>
               <h4>Account e partite online</h4>
-              <p>Con un <strong>account gratuito</strong> (lo stesso di SCACCHIO: stessa email e stessa password) puoi giocare <strong>online da 3 a 6 giocatori</strong>, ognuno dal suo dispositivo. Basta creare l'account con email e password: giochi online subito, senza altri passaggi, e l'accesso resta salvato su questo dispositivo. Chi crea la stanza imposta la formazione — quanti giocatori e quali eserciti sono Bot — e riceve un <strong>codice di 6 caratteri</strong> da mandare agli amici: ognuno inserisce il codice, prende un posto libero e la partita parte appena la stanza è al completo. Le mosse arrivano <strong>in diretta</strong> su tutti i dispositivi; i Bot li muove il dispositivo di chi ha creato la stanza. Ogni giocatore può muovere solo il proprio esercito e solo al proprio turno; l'annullamento mosse è disattivato online. Da <strong>ospite</strong> giochi solo sullo stesso dispositivo. Nel <strong>profilo</strong> trovi username, email, ruolo e le tue statistiche online, e puoi cambiare username, rileggere l'informativa o eliminare account e dati. L'account con email <strong>peppevolpe@outlook.com</strong> è riconosciuto automaticamente come <strong>amministratore</strong>, sia alla registrazione sia a ogni accesso; tutti gli altri account sono giocatori normali.</p>
+              <p>Con un <strong>account gratuito</strong> (lo stesso di SCACCHIO: stessa email e stessa password) puoi giocare <strong>online da 3 a 6 giocatori</strong>, ognuno dal suo dispositivo. Basta creare l'account con email e password: giochi online subito, senza altri passaggi, e l'accesso resta salvato su questo dispositivo. Chi crea la stanza imposta la formazione — quanti giocatori e quali eserciti sono Bot — e riceve un <strong>codice di 6 caratteri</strong> da mandare agli amici: ognuno inserisce il codice, prende un posto libero e la partita parte appena la stanza è al completo. Le mosse arrivano <strong>in diretta</strong> su tutti i dispositivi; i Bot li muove il dispositivo di chi ha creato la stanza. Ogni giocatore può muovere solo il proprio esercito e solo al proprio turno; l'annullamento mosse è disattivato online. Da <strong>ospite</strong> giochi solo sullo stesso dispositivo. Nel <strong>profilo</strong> trovi username, email, ruolo e le tue statistiche online, e puoi cambiare username, rileggere l'informativa o eliminare account e dati.</p>
               <h4>Salvare e riprendere una partita</h4>
               <p>Con «Salva partita» nel pannello «Azioni» scarichi un file con la partita in corso: scacchiera, punteggi, cronaca e statistiche. Quando vuoi riprendere, usa «Carica partita» (o «Carica una partita salvata» nella schermata iniziale) e scegli quel file: la partita riparte esattamente da dove l'avevate lasciata. Caricando una partita, l'annullamento delle mosse fatte prima del salvataggio non è più disponibile.</p>
             </div>
@@ -794,11 +792,13 @@
           <button type="button" class="veil-close" id="btnPrivacyClose" aria-label="Chiudi">✕</button>
         </header>
         <div class="veil-body" id="privacyBody">
-          <p><strong>Titolare del trattamento:</strong> Giuseppe Maria Volpe, creatore di Scacchi Multigiocatore. Per qualsiasi richiesta sui tuoi dati puoi scrivere dall'email con cui ti sei registrato.</p>
+          <p>Scacchi Multigiocatore · Ultimo aggiornamento: 12 dicembre 2026</p>
+          <p><strong>Titolare del trattamento:</strong> Giuseppe Maria Volpe, creatore di Scacchi Multigiocatore. Per qualsiasi richiesta sui tuoi dati puoi contattarlo su Instagram: <b>@progetti.di.peppe</b>.</p>
           <h3>1. Quali dati tratto</h3>
           <ul>
             <li><b>Dati dell'account:</b> indirizzo email, password (gestita e cifrata da Firebase Authentication, mai visibile al titolare) e username scelto da te.</li>
             <li><b>Dati di gioco online:</b> le stanze che crei o raggiungi, il tuo posto nella stanza, le mosse e l'andamento delle partite online, le statistiche delle partite online (partite giocate e vinte).</li>
+            <li><b>Identificativo tecnico dell'account (UID)</b> creato da Firebase e <b>indice delle tue stanze</b>: per ogni stanza online che crei o raggiungi salviamo nel tuo profilo il codice della stanza, il tuo posto e la data, così alla cancellazione dell'account possiamo trovare e rimuovere le tue stanze senza leggere quelle degli altri.</li>
             <li><b>Scelta novità:</b> se hai spuntato la casella facoltativa per ricevere novità.</li>
             <li><b>Dati sul dispositivo:</b> nome giocatore e preferenze di gioco restano sul tuo dispositivo e non vengono inviati, salvo lo username dell'account.</li>
           </ul>
@@ -809,11 +809,11 @@
           <h3>4. Chi li vede</h3>
           <p>Il tuo username è visibile agli altri giocatori della stanza, perché serve a riconoscerti durante la partita. L'email non viene mostrata agli altri giocatori. I dati non vengono venduti né ceduti per pubblicità.</p>
           <h3>5. Per quanto tempo</h3>
-          <p>I dati dell'account restano finché l'account esiste. Le stanze online restano salvate per permettere di riprendere le partite; le tue statistiche restano collegate al profilo. Quando elimini l'account, vengono rimossi profilo, statistiche, le stanze create da te e i tuoi posti nelle stanze degli altri, nei limiti tecnici del punto 7.</p>
+          <p>I dati dell'account restano finché l'account esiste. Le stanze online restano salvate per permettere di riprendere le partite; le tue statistiche restano collegate al profilo. Quando elimini l'account, tramite l'indice delle tue stanze vengono rimossi profilo, statistiche, le stanze create da te e i tuoi posti nelle stanze degli altri, nei limiti indicati al punto 7.</p>
           <h3>6. I tuoi diritti</h3>
           <p>Puoi accedere ai tuoi dati dal profilo, correggere lo username, e ottenere la cancellazione dell'account e dei dati. Hai anche diritto di opporti o chiedere la limitazione del trattamento, e di proporre reclamo al Garante per la protezione dei dati personali.</p>
           <h3>7. Eliminare account e dati</h3>
-          <p>Dal tuo profilo trovi «Elimina i miei dati e il mio account»: con la conferma della password vengono cancellati l'account Firebase, il profilo, le statistiche, le stanze create da te e i tuoi posti nelle altre stanze. Da ospite, la stessa voce elimina i dati salvati su questo dispositivo. La cancellazione è immediata e non si può annullare.</p>
+          <p>Dal tuo profilo trovi «Elimina i miei dati e il mio account»: con la conferma della password la cancellazione è mirata — usando l'indice delle stanze salvato nel tuo profilo rimuoviamo le stanze create da te, liberiamo il tuo posto nelle altre, cancelliamo i commenti collegati al tuo UID in SCACCHIO, il profilo con le statistiche e infine l'account Firebase. Se una parte della cancellazione dei dati non riesce, l'account non viene eliminato e ti viene chiesto di riprovare. Stanze create prima dell'introduzione dell'indice personale potrebbero non essere raggiungibili dalla cancellazione automatica: in quel caso scrivi al titolare su Instagram <b>@progetti.di.peppe</b> per la pulizia manuale. Da ospite, la stessa voce elimina i dati salvati su questo dispositivo. La cancellazione è definitiva e non si può annullare.</p>
           <h3>8. Minori e sicurezza</h3>
           <p>Il gioco è pensato per un pubblico generale. Le password sono gestite da Firebase con i suoi sistemi di protezione; nessun altro dato personale viene raccolto oltre a quelli elencati qui.</p>
         </div>
@@ -861,7 +861,7 @@
           <button type="button" class="veil-close" id="btnDeleteClose" aria-label="Chiudi">✕</button>
         </header>
         <div class="veil-body">
-          <p id="deleteIntroAccount">Verranno eliminati per sempre: il tuo account, il profilo con username e statistiche, le stanze online create da te e i tuoi posti nelle stanze degli altri. Per confermare, inserisci la tua password.</p>
+          <p id="deleteIntroAccount">Verranno eliminati per sempre: il tuo account, il profilo con username e statistiche, le stanze online presenti nel tuo indice personale (quelle create da te vengono eliminate, nelle altre viene liberato il tuo posto) e i commenti collegati al tuo account in SCACCHIO. Stanze vecchie, create prima dell'indice personale, potrebbero richiedere la pulizia manuale del titolare (Instagram @progetti.di.peppe). Per confermare, inserisci la tua password.</p>
           <p id="deleteIntroGuest" style="display:none">Sei un ospite: verranno eliminati i dati salvati su questo dispositivo (nome giocatore e preferenze dell'account ospite).</p>
           <div id="deletePwZone">
             <label for="deletePassword" style="display:block;font-size:.84rem;font-weight:700;color:var(--ink-soft);margin:10px 0 5px">La tua password</label>
@@ -2239,20 +2239,34 @@
         if (ensureFbApp() && firebase.database) { try { return firebase.database(); } catch (e) { return null; } }
         return null;
       }
+      function indexRoom(node, code, seat) {
+        if (!fb.db || !fb.uid || !code) return;
+        try {
+          fb.db.ref("users/" + fb.uid + "/roomIndex/" + node + "_" + code)
+            .set({ node: node, code: code, seat: seat, ts: Date.now() })
+            .catch(function () { toast("Stanza raggiunta, ma l'indice personale non è stato salvato: rientra nella stanza per riprovare."); });
+        } catch (e) { toast("Stanza raggiunta, ma l'indice personale non è stato salvato: rientra nella stanza per riprovare."); }
+      }
 
       /* ---------------- Account: accesso, registrazione, ospite ---------------- */
       var authSession = store.get("scacchi-mp.session");
       if (!authSession || (authSession.mode !== "account" && authSession.mode !== "guest")) authSession = null;
       var accountCache = store.get("scacchi-mp.account");
       if (!accountCache || typeof accountCache !== "object") accountCache = {};
-      var ADMIN_EMAIL = "peppevolpe@outlook.com";
+      var ADMIN_UID = "S4VPd4zjv0hqDstca9mLUFq8it52";
       function normalizeEmail(e) { return String(e || "").trim().toLowerCase(); }
-      function isAdminEmail(e) { return normalizeEmail(e) === ADMIN_EMAIL; }
-      function isAdmin() { return isAccount() && isAdminEmail(accountCache.email); }
-      function syncAdminFlag(email) {
-        var em = normalizeEmail(email || accountCache.email);
-        if (em) accountCache.email = em;
-        accountCache.isAdmin = isAdminEmail(em);
+      function isAdminUid(uid) { return !!uid && uid === ADMIN_UID; }
+      function currentUid() {
+        var uid = "";
+        try { if (window.firebase && firebase.auth) { var u = firebase.auth().currentUser; if (u && u.uid) uid = u.uid; } } catch (e) {}
+        if (!uid && accountCache && accountCache.uid) uid = accountCache.uid;
+        return uid;
+      }
+      function isAdmin() { return isAccount() && isAdminUid(currentUid()); }
+      function syncAdminFlag() {
+        var uid = currentUid();
+        if (uid) accountCache.uid = uid;
+        accountCache.isAdmin = isAdminUid(uid);
         accountCache.role = accountCache.isAdmin ? "admin" : "player";
         return accountCache.isAdmin;
       }
@@ -2293,17 +2307,6 @@
       }
       document.getElementById("tabRegister").addEventListener("click", function () { setAuthTab("register"); });
       document.getElementById("tabLogin").addEventListener("click", function () { setAuthTab("login"); });
-      function bindAdminHint(inputId, hintId) {
-        var inp = document.getElementById(inputId), hint = document.getElementById(hintId);
-        if (!inp || !hint) return;
-        function check() { hint.classList.toggle("on", isAdminEmail(inp.value)); }
-        inp.addEventListener("input", check);
-        inp.addEventListener("change", check);
-        check();
-      }
-      bindAdminHint("regEmail", "regAdminHint");
-      bindAdminHint("loginEmail", "loginAdminHint");
-
       var privacyRead = false;
       var privacyVeil = document.getElementById("privacyVeil");
       function markPrivacyRead() {
@@ -2373,9 +2376,10 @@
       }
       function finishAccountLogin(user, username, newsletter) {
         if (user) { fb.uid = user.uid; fb.ready = true; }
-        var loginEmail = normalizeEmail(user && user.email ? user.email : (accountCache.email || ""));
-        var admin = isAdminEmail(loginEmail);
+        var loginEmail = user && user.email ? user.email : (accountCache.email || "");
+        var admin = isAdminUid(user && user.uid);
         accountCache = {
+          uid: user && user.uid ? user.uid : (accountCache.uid || ""),
           email: loginEmail,
           username: username || accountCache.username || "",
           newsletter: typeof newsletter === "boolean" ? newsletter : !!accountCache.newsletter,
@@ -2433,8 +2437,8 @@
           if (user && user.updateProfile) jobs.push(user.updateProfile({ displayName: username }).catch(function () {}));
           var db = profileDb();
           if (user && db) {
-            var regAdmin = isAdminEmail(email);
-            try { jobs.push(db.ref("users/" + user.uid).set({ username: username, email: normalizeEmail(email), newsletter: news, createdAt: Date.now(), isAdmin: regAdmin, role: regAdmin ? "admin" : "player" }).catch(function () {})); } catch (e2) {}
+            var regAdmin = isAdminUid(user.uid);
+            try { jobs.push(db.ref("users/" + user.uid).set({ username: username, email: user.email || email, newsletter: news, createdAt: Date.now(), isAdmin: regAdmin, role: regAdmin ? "admin" : "player" }).catch(function () {})); } catch (e2) {}
           }
           return Promise.all(jobs).then(function () { return user; });
         }).then(function (user) {
@@ -2596,26 +2600,51 @@
 
       function deleteDbDataMp(uid) {
         var db = profileDb();
-        if (!db || !uid) return Promise.resolve();
-        var jobs = [];
-        try { jobs.push(db.ref("users/" + uid).remove().catch(function () {})); } catch (e) {}
-        try {
-          jobs.push(db.ref("mp-rooms").once("value").then(function (snap) {
-            var dels = [];
-            snap.forEach(function (rs) {
-              var room = rs.val();
-              if (!room) return;
-              var key = rs.key;
-              if (room.hostUid === uid) { dels.push(db.ref("mp-rooms/" + key).remove().catch(function () {})); return; }
-              if (room.seats) Object.keys(room.seats).forEach(function (k) {
-                var s = room.seats[k];
-                if (s && s.uid === uid) dels.push(db.ref("mp-rooms/" + key + "/seats/" + k).update({ uid: "", name: "" }).catch(function () {}));
-              });
+        if (!db || !uid) return Promise.reject(new Error("database-non-disponibile"));
+        function cleanRoom(entry) {
+          var node = entry && entry.node, code = entry && entry.code;
+          if ((node !== "rooms" && node !== "mp-rooms" && node !== "classic-rooms") || typeof code !== "string" || !/^[A-Za-z0-9_-]{6}$/.test(code)) return Promise.resolve();
+          return db.ref(node + "/" + code).once("value").then(function (snap) {
+            var room = snap.val();
+            if (!room) return null;
+            var isHost = !!((room.host && room.host.uid === uid) || room.hostUid === uid);
+            if (isHost) return db.ref(node + "/" + code).remove();
+            var isGuest = !!(room.guest && room.guest.uid === uid);
+            var mySeats = [];
+            if (room.seats) Object.keys(room.seats).forEach(function (k) {
+              var s = room.seats[k];
+              if (s && s.uid === uid) mySeats.push(k);
             });
-            return Promise.all(dels);
-          }).catch(function () {}));
-        } catch (e) {}
-        return Promise.all(jobs);
+            if (!isGuest && !mySeats.length) return null;
+            var chain = Promise.resolve();
+            if (room.chat) Object.keys(room.chat).forEach(function (k) {
+              var m = room.chat[k];
+              if (m && m.uid === uid) chain = chain.then(function () { return db.ref(node + "/" + code + "/chat/" + k).remove(); });
+            });
+            if (isGuest) chain = chain.then(function () { return db.ref(node + "/" + code + "/guest").remove(); });
+            mySeats.forEach(function (k) {
+              chain = chain.then(function () { return db.ref(node + "/" + code + "/seats/" + k).update({ uid: "", name: "" }); });
+            });
+            return chain;
+          });
+        }
+        return db.ref("users/" + uid + "/roomIndex").once("value").then(function (snap) {
+          var entries = [];
+          snap.forEach(function (ch) { entries.push(ch.val()); });
+          var chain = Promise.resolve();
+          entries.forEach(function (entry) {
+            chain = chain.then(function () { return cleanRoom(entry); });
+          });
+          return chain;
+        }).then(function () {
+          return db.ref("comments").orderByChild("uid").equalTo(uid).once("value");
+        }).then(function (snap) {
+          var dels = [];
+          snap.forEach(function (ch) { dels.push(ch.ref.remove()); });
+          return Promise.all(dels);
+        }).then(function () {
+          return db.ref("users/" + uid).remove();
+        });
       }
       function clearLocalAccountData() {
         if (online.active) onlineLeave();
@@ -2668,7 +2697,8 @@
           btn.disabled = false;
           btn.textContent = "Sì, elimina definitivamente";
           if (err && (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential")) authMsg("deleteMsg", "Password non corretta: riprova.");
-          else authMsg("deleteMsg", authErrorText(err));
+          else if (err && err.code && String(err.code).indexOf("auth/") === 0) authMsg("deleteMsg", authErrorText(err));
+          else authMsg("deleteMsg", "Non sono riuscito a cancellare tutti i dati: l'account non è stato eliminato. Controlla la connessione e riprova.");
         });
       });
 
@@ -2824,6 +2854,7 @@
             seats: seats, status: "playing", rev: 0, ply: 0, ts: Date.now(),
             data: JSON.stringify(serializeGameState())
           }).then(function () {
+            indexRoom("mp-rooms", online.code, seat);
             onlineListen();
             renderAll();
             renderOnlineBar();
@@ -2881,6 +2912,7 @@
             claim["seats/" + mySeat + "/uid"] = fb.uid || "";
             claim.ts = Date.now();
             return ref.update(claim).then(function () {
+              indexRoom("mp-rooms", code, mySeat);
               onlineApplyRemote(room.data);
               if (G && G.players[mySeat]) { G.players[mySeat].name = playerName(); renderAll(); }
               onlineListen();
@@ -2929,8 +2961,9 @@
                 if (unsub) unsub();
                 if (u && !u.isAnonymous) {
                   fb.uid = u.uid; fb.ready = true;
-                  if (u.email) accountCache.email = normalizeEmail(u.email);
-                  syncAdminFlag(u.email);
+                  accountCache.uid = u.uid;
+                  if (u.email) accountCache.email = u.email;
+                  syncAdminFlag();
                   store.set("scacchi-mp.account", accountCache);
                   var uname = u.displayName || (accountCache.username || "");
                   if (uname) applyUsername(uname);
